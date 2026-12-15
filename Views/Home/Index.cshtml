@@ -1,0 +1,41 @@
+﻿@{
+    ViewData["Title"] = "Home";
+
+    // 1. SEDIAKAN DATA (Sama macam buat array di atas fail PHP)
+    var featuredGames = new[]
+    {
+        new { Title = "Black Myth: Wukong", Genre = "Action RPG", Price = "RM 219", Img = "Black Myth Wukong.jpg" },
+        new { Title = "Elden Ring", Genre = "Action RPG", Price = "RM 199", Img = "Elden Ring.webp" },
+        new { Title = "Cyberpunk 2077", Genre = "Action RPG", Price = "RM 179", Img = "Cyberpunk 2077.png" },
+        new { Title = "Palworld", Genre = "Sandbox", Price = "RM 95", Img = "Palworld.jpg" }
+        // Anda boleh tambah lagi baris di sini jika mahu
+    };
+}
+
+<!-- 2. BANNER UTAMA (HTML & Bootstrap Biasa) -->
+<div class="p-5 mb-4 bg-dark rounded-3 border border-secondary">
+    <span class="badge bg-primary mb-2">FEATURED</span>
+    <h1 class="display-5 fw-bold text-white">Welcome to Epic Games Store</h1>
+    <p class="col-md-8 text-secondary">You can explore our collection of the latest and greatest games.</p>
+    <a asp-controller="Games" asp-action="Index" class="btn btn-primary">see all games</a>
+</div>
+
+<!-- 3. PAPARAN KAD GUNA FOREACH (Sama macam loop kad dalam PHP) -->
+<h4 class="text-white mb-3">Trending Games</h4>
+
+<div class="row g-4">
+    @foreach (var g in featuredGames)
+    {
+        <div class="col-md-3">
+            <div class="card bg-dark text-white h-100 border-secondary">
+                <img src="~/images/games/@g.Img" class="card-img-top" style="height: 200px; object-fit: cover;" alt="@g.Title">
+                <div class="card-body">
+                    <small class="text-info">@g.Genre</small>
+                    <h5 class="card-title mt-1">@g.Title</h5>
+                    <p class="fw-bold text-warning mb-0">@g.Price</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+

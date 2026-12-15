@@ -1,0 +1,164 @@
+/* =========================================
+   EPIC GAMES STORE - DARK THEME STYLESHEET
+   ========================================= */
+
+:root {
+    --epic-bg-main: #121212;
+    --epic-bg-surface: #18181c;
+    --epic-bg-card: #202024;
+    --epic-bg-hover: #2a2a30;
+    --epic-accent: #0074e4;
+    --epic-accent-hover: #0062c4;
+    --epic-text-primary: #f5f5f5;
+    --epic-text-muted: #9a9a9e;
+    --epic-border: #2f2f35;
+}
+
+html {
+    font-size: 15px;
+    position: relative;
+    min-height: 100%;
+}
+
+body.epic-body {
+    background-color: var(--epic-bg-main);
+    color: var(--epic-text-primary);
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Navbar Styling */
+.epic-navbar {
+    background-color: var(--epic-bg-surface);
+    border-bottom: 1px solid var(--epic-border);
+    padding: 0.75rem 0;
+}
+
+.epic-brand {
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #ffffff !important;
+    font-size: 1.25rem;
+}
+
+.epic-nav-link {
+    color: var(--epic-text-muted) !important;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    padding: 0.5rem 1rem !important;
+    transition: color 0.2s ease;
+}
+
+    .epic-nav-link:hover,
+    .epic-nav-link.active {
+        color: #ffffff !important;
+    }
+
+/* Menyelaraskan teks _LoginPartial dalam tema gelap */
+.epic-navbar .navbar-nav .nav-link {
+    color: var(--epic-text-muted);
+    font-size: 0.9rem;
+}
+
+    .epic-navbar .navbar-nav .nav-link:hover {
+        color: #ffffff;
+    }
+
+/* Cart Button */
+.epic-cart-btn {
+    background-color: var(--epic-bg-card);
+    color: #ffffff;
+    border: 1px solid var(--epic-border);
+    border-radius: 6px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+    .epic-cart-btn:hover {
+        background-color: var(--epic-bg-hover);
+        color: #ffffff;
+        border-color: var(--epic-accent);
+    }
+
+/* Primary Epic Button */
+.btn-epic {
+    background-color: var(--epic-accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    padding: 0.55rem 1.25rem;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+    .btn-epic:hover {
+        background-color: var(--epic-accent-hover);
+        color: #ffffff;
+    }
+
+/* Game Card Styling (Untuk Katalog 33 Game) */
+.epic-game-card {
+    background-color: var(--epic-bg-card);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+    height: 100%;
+}
+
+    .epic-game-card:hover {
+        transform: translateY(-5px);
+        background-color: var(--epic-bg-hover);
+        border-color: var(--epic-border);
+    }
+
+.epic-game-img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--epic-border);
+}
+
+.epic-category-badge {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--epic-text-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0.25rem 0.55rem;
+    border-radius: 4px;
+}
+
+.epic-price-tag {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+/* Search Input & Form Controls */
+.epic-input {
+    background-color: var(--epic-bg-card);
+    border: 1px solid var(--epic-border);
+    color: #ffffff;
+    border-radius: 8px;
+}
+
+    .epic-input:focus {
+        background-color: var(--epic-bg-hover);
+        border-color: var(--epic-accent);
+        color: #ffffff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 116, 228, 0.25);
+    }
+
+/* Footer Styling */
+.epic-footer {
+    background-color: var(--epic-bg-surface);
+    border-top: 1px solid var(--epic-border);
+}
+
+.hover-white:hover {
+    color: #ffffff !important;
+}

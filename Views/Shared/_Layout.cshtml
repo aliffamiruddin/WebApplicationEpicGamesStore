@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Epic Games Store</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- Bootstrap Icons untuk ikon troli, carian & profil -->
+    <link rel="stylesheet" href="https://jsdelivr.net">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/WebApplicationEpicGamesStore.styles.css" asp-append-version="true" />
+</head>
+<body class="epic-body d-flex flex-column min-vh-100">
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg epic-navbar">
+            <div class="container">
+                <!-- Logo / Brand -->
+                <a class="navbar-brand epic-brand d-flex align-items-center" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-controller fs-3 me-2 text-primary"></i>
+                    <span>EPIC STORE</span>
+                </a>
+
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#epicNavbar" aria-controls="epicNavbar"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="epicNavbar">
+                    <!-- Menu Utama (Kiri) -->
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link epic-nav-link" asp-area="" asp-controller="Home" asp-action="Index">Discover</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link epic-nav-link" asp-area="" asp-controller="Games" asp-action="Index">Browse Games</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link epic-nav-link" asp-area="" asp-controller="Orders" asp-action="Index">My Library</a>
+                        </li>
+
+                        <!-- Paparan Khas Untuk Admin Sahaja -->
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link epic-nav-link text-warning fw-semibold" asp-area="" asp-controller="Admin" asp-action="Index">
+                                    <i class="bi bi-shield-lock-fill me-1"></i>Admin Panel
+                                </a>
+                            </li>
+                        }
+                    </ul>
+
+                    <!-- Menu Kanan (Cart & Login/Register) -->
+                    <div class="d-flex align-items-center gap-3">
+                        <a class="btn epic-cart-btn position-relative" asp-area="" asp-controller="Cart" asp-action="Index">
+                            <i class="bi bi-cart3 me-1"></i> Cart
+                        </a>
+                        <partial name="_LoginPartial" />
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Kandungan Utama Halaman -->
+    <div class="container my-4 flex-grow-1">
+        <main role="main" class="pb-4">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- Footer Tema Gelap -->
+    <footer class="epic-footer py-4 mt-auto">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                    <span class="fw-bold text-white">EPIC GAMES STORE</span>
+                    <p class="small text-secondary mb-0 mt-1">
+                        &copy; 2026 - WebApplicationEpicGamesStore. All rights reserved.
+                    </p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a class="text-secondary text-decoration-none small me-3 hover-white" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                    <a class="text-secondary text-decoration-none small me-3 hover-white" asp-area="" asp-controller="Games" asp-action="Index">Store</a>
+                    <a class="text-secondary text-decoration-none small hover-white" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
